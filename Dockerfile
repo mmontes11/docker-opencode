@@ -9,16 +9,12 @@ ARG MULTICA_VERSION=0.14.1
 ARG CLAUDE_VERSION=2.1.337
 ARG K8S_TOOLING_VERSION=0.84.0
 ARG MERMAID_CLI_VERSION=12.2.0
-ARG BROWSE_VERSION=0.3.1
 
 # Environment
 ENV DEBIAN_FRONTEND=noninteractive \
     TZ=UTC \
     SHELL=/bin/bash \
     EDITOR=vim \
-    # browse self-updates at runtime; keep the image pinned and let Renovate
-    # manage BROWSE_VERSION instead of mutating the container at runtime.
-    OPENCODE_BROWSER_AUTO_UPDATE=off \
     GOPATH=/home/mmontes/go \
     PATH="/home/mmontes/.opencode/bin:/home/mmontes/.local/bin:/home/mmontes/usr/local/go/bin:/home/mmontes/go/bin:/home/mmontes/.npm-global/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
@@ -81,12 +77,7 @@ RUN mkdir -p ~/.npm-global && \
     # Install mermaid-cli (mmdc) for rendering mermaid diagrams to SVG/PNG.
     # Puppeteer downloads its headless Chromium to ~/.cache/puppeteer during this
     # step; it is baked into the runtime template so rendering is turnkey.
-    npm install -g "@mermaid-js/mermaid-cli@${MERMAID_CLI_VERSION}" \
-    # Install browse: the MCP server that lets agents drive a real browser
-    # (navigate, click, type, screenshot, hand tabs back to the human). The
-    # npm package is a small launcher that runs the native binary npm installs
-    # for this platform; pinned and kept current by Renovate.
-    npm install -g "@opencode/browse@${BROWSE_VERSION}"
+    npm install -g "@mermaid-js/mermaid-cli@${MERMAID_CLI_VERSION}"
 
 # Install Astral UV
 RUN curl -LsSf https://astral.sh/uv/${UV_VERSION}/install.sh | sh

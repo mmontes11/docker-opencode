@@ -7,7 +7,6 @@ Docker image equipped with AI tools, such as opencode, to be used as a [Pod of m
 - **CUDA 13.1**: Latest NVIDIA CUDA toolkit with Blackwell support
 - **AI Models**: Configured with multiple LLM providers via Ollama and Llama.cpp
 - **MCP Integration**: GitHub, Grafana, Kubernetes, and PhotoPrism MCP servers
-- **Browser Control**: [browse](https://github.com/anomalyco/browse) so agents can drive a real browser (navigate, click, type, screenshot)
 - **Development Tools**: Go, Node.js, Python, essential CLI utilities, and [k8s-tooling](https://github.com/mmontes11/k8s-tooling)
 - **Mermaid Diagrams**: Turnkey `mermaid-render` (mmdc) for rendering mermaid diagrams to SVG/PNG
 
