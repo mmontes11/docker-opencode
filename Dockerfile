@@ -118,10 +118,15 @@ RUN mkdir -p /opt/template && \
     cp -rp /home/mmontes/. /opt/template/ && \
     chown -R 1111:1111 /opt/template
 
+# Install the serve entrypoint outside the PVC-backed home so it is always
+# present, even on PVCs initialized by older image versions.
+COPY scripts/entrypoint.sh /opt/opencode-entrypoint.sh
+RUN chmod 0755 /opt/opencode-entrypoint.sh
+
 # Return to user and finalize runtime metadata
 USER mmontes
 WORKDIR /home/mmontes
 
 EXPOSE 4096
 
-ENTRYPOINT ["opencode", "serve", "--port", "4096", "--hostname", "0.0.0.0", "--cors", "opencode.mmontes-internal.duckdns.org"]
+ENTRYPOINT ["/opt/opencode-entrypoint.sh"]
