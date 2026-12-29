@@ -1,11 +1,11 @@
 # Base Image: CUDA 13.1 Devel for Blackwell support
-FROM nvidia/cuda:13.1.0-devel-ubuntu24.04
+FROM nvidia/cuda:13.5.1-devel-ubuntu24.04
 
 # Build Arguments for version control
 ARG UV_VERSION=0.11.11
 ARG GOLANG_VERSION=1.27.5
 ARG OPENCODE_VERSION=2.7.0
-ARG MULTICA_VERSION=0.18.0
+ARG MULTICA_VERSION=0.19.0
 ARG CLAUDE_VERSION=2.1.358
 ARG K8S_TOOLING_VERSION=0.98.0
 ARG MERMAID_CLI_VERSION=12.2.0
